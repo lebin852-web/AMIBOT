@@ -1,0 +1,7 @@
+local p=game.Players.LocalPlayer
+local g=Instance.new("ScreenGui",p.PlayerGui)local b=Instance.new("TextButton",g)b.Size=UDim2.new(0,60,0,30)b.Position=UDim2.new(0,0,0.5,0)b.Text="OFF"b.BackgroundColor3=Color3.new(1,0,0)b.Draggable=1
+local e,l=0,0
+b.MouseButton1Click:Connect(function()e=1-e b.Text=e>0 and"ON"or"OFF"b.BackgroundColor3=e>0 and Color3.new(0,1,0)or Color3.new(1,0,0)end)
+function T()local t,d=nil,1/0 for _,v in pairs(game.Players:GetPlayers())do if v~=p and v.Character then local hrp=v.Character:FindFirstChild("HumanoidRootPart")if hrp then local m=(hrp.Position-p.Character.HumanoidRootPart.Position).Magnitude if m<d and m<200 then d=m t=v end end end end return t end
+game:GetService("RunService").Heartbeat:Connect(function()if e<1 then return end local t=T()if t and t.Character then local h=t.Character.HumanoidRootPart if l>0 then workspace.CurrentCamera.CFrame=CFrame.lookAt(workspace.CurrentCamera.CFrame.Position,h.Position+Vector3.new(0,2,0))end local d=(h.Position-p.Character.HumanoidRootPart.Position).Magnitude local dm=math.clamp(100-d,10,100)b.Text=math.floor(dm)for _,x in pairs(t.Character:GetChildren())do if x:IsA("BasePart")then x.Color=Color3.fromHSV(tick()%1,1,1)end end end end)
+b.TouchLongPress:Connect(function()if e>0 then l=1-l end end)
